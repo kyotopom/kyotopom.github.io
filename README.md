@@ -1,1 +1,1 @@
-# kyotopom.github.io
+# kyotopower.github.io
