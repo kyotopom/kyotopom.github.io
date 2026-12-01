@@ -1,17 +1,104 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello, World!</title>
+    <meta name="description" content="A short note about creating stronger passwords." />
+    <title>Password Safety</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 25px;
+        background-color: #0a0a0a;
+        color: #f5f5f5;
+        font-family: "Cormorant", serif;
+        font-size: 25px;
+      }
+
+      .title {
+        color: #5c6ac4;
+      }
+
+      .password-note {
+        max-width: 760px;
+        border-left: 2px solid #5c6ac4;
+        color: #e5e5e5;
+        line-height: 1.6;
+      }
+
+      .collapse-button {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 12px 16px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .collapse-button:hover {
+        color: #ffffff;
+      }
+
+      .collapse-button:focus-visible {
+        outline: 2px solid #5c6ac4;
+        outline-offset: 4px;
+      }
+
+      .chevron {
+        flex: 0 0 9px;
+        width: 9px;
+        height: 9px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform 180ms ease;
+      }
+
+      .collapse-button[aria-expanded="false"] .chevron {
+        transform: rotate(-45deg);
+      }
+
+      .password-details {
+        padding: 0 16px 12px;
+        color: #bdbdbd;
+      }
+
+      .password-details p {
+        margin: 8px 0 0;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 18px;
+          font-size: 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .chevron {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <main>
       <h1 class="title">Hello World!</h1>
-      <section class="password-note">
+      <section class="password-note" aria-label="Password safety">
         <button class="collapse-button" type="button" aria-expanded="true" aria-controls="password-details">
           <span>Most individuals have their own passwords. Some are weak, some are strong, but weak passwords can easily be guessed and used to a person's advantage.</span>
           <span class="chevron" aria-hidden="true"></span>
@@ -21,87 +108,16 @@
           <p>Use a strong password that is a mix of uppercase and lowercase letters, numbers, and symbols.</p>
         </div>
       </section>
-      <script>
-        const collapseButton = document.querySelector(".collapse-button");
-        const passwordDetails = document.querySelector("#password-details");
+    </main>
+    <script>
+      const collapseButton = document.querySelector(".collapse-button");
+      const passwordDetails = document.querySelector("#password-details");
 
-        collapseButton.addEventListener("click", () => {
-          const isExpanded = collapseButton.getAttribute("aria-expanded") === "true";
-          collapseButton.setAttribute("aria-expanded", String(!isExpanded));
-          passwordDetails.hidden = isExpanded;
-        });
-      
-  body {
-  min-height: 100vh;
-  font-family: "Cormorant", serif;
-  font-size: 22px;
-  padding: 25px;
-  background-color: #0a0a0a;
-  color: #f5f5f5;
-}
-
-.title {
-  color: #5C6AC4;
-}
-
- .password-note {
-  max-width: 760px;
-  border-left: 2px solid #5c6ac4;
-  color: #e5e5e5;
-  line-height: 1.6;
-}
-
-.collapse-button {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 12px 16px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.collapse-button:hover {
-  color: #ffffff;
-}
-
-.collapse-button:focus-visible {
-  outline: 2px solid #5c6ac4;
-  outline-offset: 4px;
-}
-
-.chevron {
-  flex: 0 0 9px;
-  width: 9px;
-  height: 9px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 180ms ease;
-}
-
-.collapse-button[aria-expanded="false"] .chevron {
-  transform: rotate(-45deg);
-}
-
-.password-details {
-  padding: 0 16px 12px;
-  color: #bdbdbd;
-}
-
-.password-details p {
-  margin: 8px 0 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chevron {
-    transition: none;
-  }
-}
-    </script>   
+      collapseButton.addEventListener("click", () => {
+        const isExpanded = collapseButton.getAttribute("aria-expanded") === "true";
+        collapseButton.setAttribute("aria-expanded", String(!isExpanded));
+        passwordDetails.hidden = isExpanded;
+      });
+    </script>
   </body>
+</html>
