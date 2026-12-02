@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A short note about creating stronger passwords." />
     <title>Kamagong — Group 4 IPBA TLE</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Shadows+Into+Light&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
     <style>
       * {
         box-sizing: border-box;
@@ -16,37 +13,91 @@
       body {
         min-height: 100vh;
         margin: 0;
-        padding: 25px;
-        background-color: #171614;
+        padding: 28px 24px 60px;
+        background: #171614;
         color: #ffffff;
-        font-family: "Cormorant", serif;
-        font-size: 25px;
+        font-family: "Spectral", Georgia, serif;
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      main {
+        width: min(100%, 760px);
+        margin: 0 auto;
+      }
+
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 26px;
+        width: min(100%, 760px);
+        margin: 0 auto 68px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid #3d3934;
+        font-size: 0.82em;
+      }
+
+      .site-nav a {
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible {
+        color: #d4c7aa;
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
 
       .title {
+        max-width: 700px;
+        margin: 0 auto 16px;
         color: #ffffff;
+        font-family: "Cormorant", "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        font-weight: 400;
+        line-height: 1.16;
         text-align: center;
+        text-wrap: balance;
       }
 
       .subtitle {
-        margin: -12px 0 32px;
-        color: #a8a8a8;
-        font-family: "Spectral", serif;
-        font-size: 0.7em;
-        font-style: italic;
+        margin: 0 0 24px;
+        color: #ffffff;
+        font-size: 0.9em;
         text-align: center;
       }
 
       .small-subtext {
-        margin: -24px 0 32px;
-        color: #a8a8a8;
-        font-size: 0.55em;
+        margin: 0 0 44px;
+        color: #92928b;
+        font-size: 0.7em;
+        line-height: 1.45;
         text-align: center;
       }
 
+      .info-section {
+        max-width: 700px;
+        margin: 40px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid #3d3934;
+      }
+
+      .info-section h2 {
+        margin: 0;
+        color: #ffffff;
+        font-family: "Cormorant", "Cormorant Garamond", Georgia, serif;
+        font-size: 1.6em;
+        font-weight: 400;
+      }
+
       .password-note {
-        max-width: 760px;
-        border-left: 2px solid #5c6ac4;
+        max-width: 700px;
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid #3d3934;
+        border-radius: 8px;
+        background: #211f1c;
         color: #ffffff;
         line-height: 1.6;
       }
@@ -57,7 +108,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-        padding: 12px 16px;
+        padding: 22px 24px;
         border: 0;
         background: transparent;
         color: inherit;
@@ -71,8 +122,8 @@
       }
 
       .collapse-button:focus-visible {
-        outline: 2px solid #5c6ac4;
-        outline-offset: 4px;
+        outline: 2px solid #587563;
+        outline-offset: -4px;
       }
 
       .chevron {
@@ -90,18 +141,36 @@
       }
 
       .password-details {
-        padding: 0 16px 12px;
-        color: #ffffff;
+        padding: 0 24px 22px;
+        color: #c4c4bf;
       }
 
       .password-details p {
         margin: 8px 0 0;
       }
 
+      .password-details p + p {
+        padding-top: 12px;
+        border-top: 1px solid #3d3934;
+      }
+
       @media (max-width: 600px) {
         body {
+          padding: 20px 18px 40px;
+          font-size: 16px;
+        }
+
+        .site-nav {
+          gap: 18px;
+          margin-bottom: 48px;
+        }
+
+        .collapse-button {
           padding: 18px;
-          font-size: 20px;
+        }
+
+        .password-details {
+          padding: 0 18px 18px;
         }
       }
 
@@ -113,11 +182,19 @@
     </style>
   </head>
   <body>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home">Homepage</a>
+      <a href="#focus">Our Chosen Focus Problem</a>
+      <a href="#root-cause">Root Cause Analysis</a>
+      <a href="#contact">Contact Information</a>
+      <a href="#solution">Proposed Solutions</a>
+      <a href="#research">Research and References</a>
+    </nav>
     <main>
-      <h1 class="title">What will happen when we have no security awareness between our datas?</h1>
+      <h1 class="title" id="home">What will happen when we have no security awareness between our datas?</h1>
       <p class="subtitle">Presented by: Group 4 of TLE IPBA</p>
-      <p class="small-subtext">Apollo Miguel Roque<br />Audrey Ellise<br />Aika Mayor<br />Jolen Sanjuan<br />Charlene Lansangan<br />Reece Mijares Veronica<br />Crishyoane Philip Fusana</p>
-      <section class="password-note" aria-label="Password safety">
+      <p class="small-subtext">Apollo Miguel Roque<br />Audrey Ellise<br />Aika Mayor<br />Charlene Lansangan<br />Jolen Sanjuan<br />Reese Mijares Veronica<br />Crishyoane Philip Fusana</p>
+      <section class="password-note" id="focus" aria-label="Password safety">
         <button class="collapse-button" type="button" aria-expanded="true" aria-controls="password-details">
           <span>Most individuals have their own passwords. Some are weak, some are strong, but weak passwords can easily be guessed and used to a person's advantage.</span>
           <span class="chevron" aria-hidden="true"></span>
@@ -126,6 +203,18 @@
           <p>How could this be solved in order for individuals to not get hacked?</p>
           <p>Use a strong password that is a mix of uppercase and lowercase letters, numbers, and symbols.</p>
         </div>
+      </section>
+      <section class="info-section" id="root-cause" aria-labelledby="root-cause-heading">
+        <h2 id="root-cause-heading">Root Cause Analysis</h2>
+      </section>
+      <section class="info-section" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact Information</h2>
+      </section>
+      <section class="info-section" id="solution" aria-labelledby="solution-heading">
+        <h2 id="solution-heading">Proposed Solution</h2>
+      </section>
+      <section class="info-section" id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research and References</h2>
       </section>
     </main>
     <script>
